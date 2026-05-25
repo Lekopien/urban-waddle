@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lekopien — Empowering Innovation Tech Consultancy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A0F1E;
+    --navy2: #0D1526;
+    --card: #111827;
+    --card2: #162035;
+    --cyan: #00C8E0;
+    --cyan2: #00A3C4;
+    --cyan3: #0078A8;
+    --teal: #00E5FF;
+    --muted: #6B8CA8;
+    --white: #F0F8FF;
+    --border: rgba(0,200,224,0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,15,30,0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.05em; color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--cyan3), var(--cyan));
+    color: var(--navy); border: none; padding: 0.6rem 1.4rem;
+    border-radius: 50px; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(0,200,224,0.25);
+  }
+  .nav-cta:hover { transform: scale(1.04); box-shadow: 0 0 30px rgba(0,200,224,0.45); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 9rem 3rem 5rem; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 700px 500px at 80% 30%, rgba(0,120,168,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 10% 80%, rgba(0,200,224,0.08) 0%, transparent 70%);
+  }
+  .grid-bg {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(var(--cyan) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cyan) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,200,224,0.08); border: 1px solid rgba(0,200,224,0.25);
+    color: var(--cyan); padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500; margin-bottom: 2rem;
+  }
+  .dot { width: 7px; height: 7px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+  .h1-cyan { color: var(--cyan); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 540px;
+    line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan3), var(--cyan));
+    color: var(--navy); padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 24px rgba(0,200,224,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(0,200,224,0.5); }
+  .btn-ghost {
+    background: transparent; color: var(--white); padding: 0.9rem 2.2rem;
+    border-radius: 50px; font-weight: 500; font-size: 0.95rem;
+    border: 1px solid var(--border); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--cyan); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    padding: 1.2rem 0; overflow: hidden;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--navy2);
+  }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 22s linear infinite; white-space: nowrap; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-item {
+    font-size: 0.8rem; color: var(--muted); font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .marquee-item::after { content: '◆'; color: var(--cyan); font-size: 0.5rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--cyan); font-weight: 700; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--cyan); }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; font-weight: 300; max-width: 500px; }
+
+  /* SERVICES */
+  #services { background: var(--navy); }
+  .services-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 3rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .service-card {
+    background: var(--card); padding: 2rem 1.8rem;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--cyan3), var(--cyan));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { background: var(--card2); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+    background: rgba(0,200,224,0.1); border: 1px solid rgba(0,200,224,0.2);
+  }
+  .service-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--white); }
+  .service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--navy2); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .portfolio-card {
+    border-radius: 16px; overflow: hidden; position: relative;
+    aspect-ratio: 4/3; cursor: pointer;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--card);
+  }
+  .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,200,224,0.15); }
+  .p-visual { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; }
+  .pv1 { background: linear-gradient(135deg, #060f1e, #0a1a35, #0d2a4a); }
+  .pv2 { background: linear-gradient(135deg, #050e1c, #0c1828, #102030); }
+  .pv3 { background: linear-gradient(135deg, #08101e, #0e1c32, #071520); }
+  .circuit-lines {
+    position: absolute; inset: 0; opacity: 0.12;
+    background-image:
+      linear-gradient(var(--cyan) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cyan) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .p-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(0,200,224,0.08), transparent 70%); }
+  .p-emoji { position: relative; z-index: 1; }
+  .p-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(6,15,30,0.97) 0%, transparent 100%);
+    padding: 1.5rem; transform: translateY(10px); opacity: 0; transition: all 0.3s;
+  }
+  .portfolio-card:hover .p-overlay { transform: translateY(0); opacity: 1; }
+  .p-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan); font-weight: 700; }
+  .p-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-top: 0.3rem; color: var(--white); }
+  .p-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(0,200,224,0.12); border: 1px solid rgba(0,200,224,0.3);
+    color: var(--cyan); font-size: 0.65rem; font-weight: 700;
+    padding: 0.3rem 0.8rem; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--navy); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(0,200,224,0.4); box-shadow: 0 8px 40px rgba(0,200,224,0.08); }
+  .stars { color: var(--cyan); font-size: 0.8rem; margin-bottom: 0.8rem; }
+  .testi-quote { font-size: 2.5rem; line-height: 1; color: var(--cyan); font-family: 'Syne', sans-serif; font-weight: 800; opacity: 0.5; margin-bottom: 0.3rem; }
+  .testi-text { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0,200,224,0.15); border: 1px solid rgba(0,200,224,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); font-weight: 700; font-size: 0.85rem;
+  }
+  .testi-name { font-size: 0.88rem; font-weight: 700; font-family: 'Syne', sans-serif; color: var(--white); }
+  .testi-role { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* CONTACT */
+  #contact { background: var(--navy2); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1000px; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-field label { font-size: 0.75rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: rgba(0,200,224,0.04); border: 1px solid rgba(0,200,224,0.15);
+    border-radius: 10px; padding: 0.85rem 1rem; color: var(--white);
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s; resize: vertical;
+  }
+  .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,200,224,0.1);
+  }
+  .form-field select option { background: var(--card); color: var(--white); }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--cyan3), var(--cyan));
+    color: var(--navy); padding: 1rem 2rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 24px rgba(0,200,224,0.25); width: 100%; margin-top: 0.5rem;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,200,224,0.45); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .form-msg { padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.9rem; text-align: center; display: none; }
+  .form-msg.success { background: rgba(0,200,224,0.1); border: 1px solid rgba(0,200,224,0.3); color: var(--cyan); display: block; }
+  .form-msg.error { background: rgba(220,50,50,0.1); border: 1px solid rgba(220,50,50,0.3); color: #FF6B6B; display: block; }
+
+  .contact-info h3 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 1rem; color: var(--white); }
+  .contact-info p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; font-weight: 300; }
+  .contact-chips { display: flex; flex-direction: column; gap: 0.8rem; }
+  .chip {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: rgba(0,200,224,0.05); border: 1px solid rgba(0,200,224,0.12);
+    border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.85rem;
+    color: var(--muted); text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .chip:hover { border-color: rgba(0,200,224,0.3); background: rgba(0,200,224,0.08); }
+  .chip-icon { font-size: 1rem; flex-shrink: 0; }
+  .chip strong { color: var(--white); }
+  .chip a { color: var(--cyan); text-decoration: none; }
+  .chip a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); border-top: 1px solid var(--border);
+    padding: 2rem 3rem; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 1rem;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 0.6rem; }
+  .footer-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--cyan); letter-spacing: 0.05em; }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <!-- Inline SVG logo mark -->
+    <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0078A8"/>
+          <stop offset="100%" stop-color="#00E5FF"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="44" stroke="url(#lg1)" stroke-width="6" fill="none" stroke-dasharray="240 40" stroke-dashoffset="20"/>
+      <text x="22" y="68" font-family="Syne, sans-serif" font-weight="800" font-size="48" fill="url(#lg1)">L</text>
+      <circle cx="72" cy="28" r="4" fill="#00E5FF"/>
+      <circle cx="82" cy="38" r="3" fill="#00C8E0"/>
+      <circle cx="76" cy="44" r="3" fill="#00C8E0"/>
+      <line x1="72" y1="28" x2="82" y2="38" stroke="#00C8E0" stroke-width="2"/>
+      <line x1="72" y1="28" x2="76" y2="44" stroke="#00C8E0" stroke-width="2"/>
+    </svg>
+    <span class="nav-logo-text">LEKOPIEN</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let's Talk →</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><div class="dot"></div>Available for new projects · Nairobi, Kenya</div>
+    <h1>
+      <span class="h1-cyan">Empowering</span><br>
+      Innovation &<br>
+      Tech Consultancy
+    </h1>
+    <p class="hero-sub">Web, AI, and everything in between. We help businesses build smarter, move faster, and scale with confidence — from strategy to production.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      <button class="btn-ghost" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">View Our Work</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">50+</div><div class="stat-label">Projects delivered</div></div>
+      <div><div class="stat-num">30+</div><div class="stat-label">Happy clients</div></div>
+      <div><div class="stat-num">5★</div><div class="stat-label">Average rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Web Development</div>
+    <div class="marquee-item">AI Integration</div>
+    <div class="marquee-item">Tech Consulting</div>
+    <div class="marquee-item">UI/UX Design</div>
+    <div class="marquee-item">Cloud & DevOps</div>
+    <div class="marquee-item">Automation</div>
+    <div class="marquee-item">Digital Strategy</div>
+    <div class="marquee-item">Innovation</div>
+    <div class="marquee-item">Web Development</div>
+    <div class="marquee-item">AI Integration</div>
+    <div class="marquee-item">Tech Consulting</div>
+    <div class="marquee-item">UI/UX Design</div>
+    <div class="marquee-item">Cloud & DevOps</div>
+    <div class="marquee-item">Automation</div>
+    <div class="marquee-item">Digital Strategy</div>
+    <div class="marquee-item">Innovation</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What we do</div>
+      <h2 class="section-title">Services built<br>for the future</h2>
+    </div>
+    <p class="section-sub">From strategy to full deployment — we cover the entire digital transformation journey.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <div class="service-name">AI Consultation</div>
+      <div class="service-desc">Strategic AI roadmaps, LLM integration, automation pipelines, and custom ML solutions that drive real business outcomes.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-name">Web Development</div>
+      <div class="service-desc">Fast, modern, responsive web applications built with cutting-edge frameworks — engineered for performance and scalability.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">UI/UX Design</div>
+      <div class="service-desc">User-centred design systems, interactive prototypes, and polished interfaces that convert and delight.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <div class="service-name">Cloud & DevOps</div>
+      <div class="service-desc">Scalable cloud infrastructure on AWS, GCP, or Azure with CI/CD pipelines, monitoring, and zero-downtime deployments.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Automation</div>
+      <div class="service-desc">Smart workflows, API integrations, and robotic process automation that save hours daily and eliminate human error.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-name">Tech Strategy</div>
+      <div class="service-desc">Technology audits, architecture reviews, and digital roadmaps to help you make the right decisions at every stage of growth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">Our work</div>
+  <h2 class="section-title">Projects we're<br>proud of</h2>
+  <p class="section-sub" style="margin-bottom:0">A selection of recent work across industries and tech stacks.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="p-visual pv1">
+        <div class="circuit-lines"></div>
+        <div class="p-glow"></div>
+        <span class="p-emoji">🧠</span>
+      </div>
+      <div class="p-badge">AI</div>
+      <div class="p-overlay">
+        <div class="p-tag">AI / Machine Learning</div>
+        <div class="p-name">Predictive Analytics Dashboard</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-visual pv2">
+        <div class="circuit-lines"></div>
+        <div class="p-glow"></div>
+        <span class="p-emoji">🛒</span>
+      </div>
+      <div class="p-badge">Web</div>
+      <div class="p-overlay">
+        <div class="p-tag">E-Commerce Platform</div>
+        <div class="p-name">Multi-vendor Marketplace</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="p-visual pv3">
+        <div class="circuit-lines"></div>
+        <div class="p-glow"></div>
+        <span class="p-emoji">⚙️</span>
+      </div>
+      <div class="p-badge">Automation</div>
+      <div class="p-overlay">
+        <div class="p-tag">Process Automation</div>
+        <div class="p-name">Enterprise Workflow Engine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Client love</div>
+  <h2 class="section-title">What our clients say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Lekopien transformed our outdated systems into a modern, AI-powered platform. The team understood our vision from day one and delivered beyond expectations.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AM</div>
+        <div><div class="testi-name">Amara Mensah</div><div class="testi-role">CTO, FinTech Nairobi</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Working with David and the Lekopien team was seamless. They grasped our vision instantly and delivered a website that truly converts.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JK</div>
+        <div><div class="testi-name">James Kamau</div><div class="testi-role">Founder, BrandScale</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Their tech consulting saved us months of wrong decisions. Smart, responsive, and genuinely invested in our success — highly recommended.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">ZO</div>
+        <div><div class="testi-name">Zara Ochieng</div><div class="testi-role">CEO, Healthtech East Africa</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title" style="margin-bottom:3rem">Let's build<br>something great</h2>
+  <div class="contact-wrap">
+
+    <!-- FORM — powered by Formspree -->
+    <!--
+      HOW TO ACTIVATE THE CONTACT FORM:
+      1. Go to https://formspree.io and sign up (free)
+      2. Create a new form — use email: dlekopien@gmail.com
+      3. Copy your form ID (looks like: xyzabcde)
+      4. Replace YOUR_FORMSPREE_ID below with that ID
+    -->
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" name="first_name" placeholder="John" required/>
+        </div>
+        <div class="form-field">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" name="last_name" placeholder="Doe" required/>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="john@company.com" required/>
+      </div>
+      <div class="form-field">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX"/>
+      </div>
+      <div class="form-field">
+        <label for="service">Service interest</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service...</option>
+          <option>AI Consultation</option>
+          <option>Web Development</option>
+          <option>UI/UX Design</option>
+          <option>Cloud &amp; DevOps</option>
+          <option>Automation</option>
+          <option>Tech Strategy</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="message">Tell us about your project</label>
+        <textarea id="message" name="message" rows="4" placeholder="Brief description of what you're looking to build or solve..." required></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Send Message →</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+
+    <div class="contact-info">
+      <h3>Ready when you are.</h3>
+      <p>Whether you have a full brief or just a rough idea — we love to talk tech. Reach out and let's figure it out together.</p>
+      <div class="contact-chips">
+        <div class="chip">
+          <span class="chip-icon">📧</span>
+          <span><a href="mailto:dlekopien@gmail.com">dlekopien@gmail.com</a></span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">📞</span>
+          <span><a href="tel:+254716873099">+254 716 873 099</a></span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">💼</span>
+          <span><a href="https://www.linkedin.com/in/david-lekopien" target="_blank" rel="noopener">linkedin.com/in/david-lekopien</a></span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">🐙</span>
+          <span><a href="https://github.com/Lekopien" target="_blank" rel="noopener">github.com/Lekopien</a></span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">🌍</span>
+          <span>Nairobi, Kenya · <strong>Working globally</strong></span>
+        </div>
+        <div class="chip">
+          <span class="chip-icon">⏱️</span>
+          <span>Free <strong>30-min discovery call</strong> available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="44" stroke="url(#lg2)" stroke-width="6" fill="none" stroke-dasharray="240 40" stroke-dashoffset="20"/>
+      <defs>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0078A8"/>
+          <stop offset="100%" stop-color="#00E5FF"/>
+        </linearGradient>
+      </defs>
+      <text x="22" y="68" font-family="sans-serif" font-weight="800" font-size="48" fill="url(#lg2)">L</text>
+    </svg>
+    <span class="footer-logo-text">LEKOPIEN</span>
+  </div>
+  <p>© 2026 Lekopien.com · Empowering Innovation Tech Consultancy</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Work</a>
+    <a href="#testimonials">Clients</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  //  CONTACT FORM — Formspree integration
+  //  SETUP STEPS:
+  //  1. Visit https://formspree.io → Sign Up (free)
+  //  2. Click "New Form" → set name "Lekopien Contact"
+  //  3. Set notification email to dlekopien@gmail.com
+  //  4. Copy the form endpoint URL (e.g. https://formspree.io/f/xyzabcde)
+  //  5. Replace the FORMSPREE_URL value below with your URL
+  // ============================================================
+
+  const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORMSPREE_ID';
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('formMsg');
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    msg.className = 'form-msg';
+    msg.style.display = 'none';
+
+    if (FORMSPREE_URL.includes('YOUR_FORMSPREE_ID')) {
+      // Demo mode — show success without actually submitting
+      await new Promise(r => setTimeout(r, 1000));
+      msg.textContent = '✓ Message sent! (Demo mode — replace FORMSPREE_URL to go live)';
+      msg.className = 'form-msg success';
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+      this.reset();
+      return;
+    }
+
+    try {
+      const data = new FormData(this);
+      const response = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        msg.textContent = '✓ Message sent! We\'ll be in touch within 24 hours.';
+        msg.className = 'form-msg success';
+        this.reset();
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      msg.textContent = '✗ Something went wrong. Please email dlekopien@gmail.com directly.';
+      msg.className = 'form-msg error';
+    }
+
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+  });
+
+  // Smooth active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
